@@ -14,24 +14,42 @@
   <link rel="manifest" href="manifest.json">
   
   <style>
-    /* تحميل خط الأيقونات محلياً لضمان ظهور كافة الأيقونات بدون مربعات مكسورة */
+    /* 1. ربط خط الأيقونات الكامل محلياً */
     @font-face {
       font-family: 'MaterialIcons';
       src: url('assets/fonts/MaterialIcons-Regular.otf') format('opentype'),
            url('assets/assets/fonts/MaterialIcons-Regular.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    /* 2. ربط الخطوط العربية الأنيقة محلياً */
+    @font-face {
+      font-family: 'NeoSansArabic';
+      src: url('assets/assets/fonts/NeoSansArabic-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'NotoSansArabic';
+      src: url('assets/assets/fonts/NotoSansArabic-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* 3. تطبيق الخط العربي محلياً */
+    body, html, div, p, span, h1, h2, h3, input, button {
+      font-family: 'NeoSansArabic', 'NotoSansArabic', 'Tahoma', sans-serif !important;
+    }
+
+    .material-icons, [style*="MaterialIcons"] {
+      font-family: 'MaterialIcons' !important;
     }
   </style>
 
   <script>
-    // حظر طلبات الخطوط الخارجية لمنع تعليق التطبيق على شاشة بيضاء
-    const originalFetch = window.fetch;
-    window.fetch = function(...args) {
-      if (args[0] && typeof args[0] === 'string' && 
-          (args[0].includes('fonts.gstatic.com') || args[0].includes('fonts.googleapis.com'))) {
-        return Promise.reject(new Error('Font loading blocked'));
-      }
-      return originalFetch.apply(this, args);
-    };
+    // السماح لجميع الطلبات بالمرور طبيعياً دون أي حظر أو اعتراض
   </script>
 </head>
 <body>
