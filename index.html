@@ -12,23 +12,19 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
   <title>imfc</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    // التخطي الفوري لطلبات الخطوط المعلقة لمنع الشاشة البيضاء
+    const originalFetch = window.fetch;
+    window.fetch = function(...args) {
+      if (args[0] && typeof args[0] === 'string' && 
+          (args[0].includes('fonts.gstatic.com') || args[0].includes('fonts.googleapis.com'))) {
+        return Promise.reject(new Error('Font loading blocked'));
+      }
+      return originalFetch.apply(this, args);
+    };
+  </script>
 </head>
 <body>
-  <script>
-    var serviceWorkerVersion = "727051732";
-    window.addEventListener('load', function(ev) {
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
-        }
-      }).then(function(engineInitializer) {
-        return engineInitializer.initializeEngine();
-      }).then(function(appRunner) {
-        return appRunner.runApp();
-      });
-    });
-  </script>
-  
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
